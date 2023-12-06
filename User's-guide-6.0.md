@@ -228,7 +228,7 @@ toggling pin 23 (GPIO 11) on the Raspberry Pi. The commands can be issued from a
 script or from cron. The script can have a resolution of 1 second, while cron can have a resolution of 1
 minute.
 
-1. RESET THE WATCHDOG FROM A SCRIPT USING THE COMMAND LINE3
+### Reset the watchdog from a script using the command line
 
 a. Use your favorite editor to create a script called wdt_reload with the following content:
 
@@ -260,7 +260,7 @@ timer period needs to be longer than the "sleep" command in the wdt_reload file.
 wdt -p 120
 ```
 
-2. **Reset the watchdog from a script using the gpio interface**
+### Reset the watchdog from a script using the gpio interface
 
 Same as above, with the following wdt_reload file content:
 
@@ -274,8 +274,8 @@ while true; do
 done
 ```
 
-3. RESET THE WATCHDOG FROM CRON
-3. Reset the watchdog from crontab
+
+### Reset the watchdog from crontab
 
 Create the wdt_reload with the following content:
 
@@ -312,7 +312,7 @@ Remove the timestamp from the wdt_reload file. Set the watchdog period to anythi
 seconds, and wait for the watchdog to cycle the power on Raspberry Pi. Ten seconds before reboot the
 watchdog will accelerate flashing it's LED. During the 10 seconds reboot, the LED will stay on.
 
-4. SCHEDULED POWER DOWN
+### Scheduled power down
 
 To schedule a Raspberry Pi power down for a specific time T(seconds), do the following:
 

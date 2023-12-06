@@ -1,6 +1,6 @@
 ## General Description
 
-![image](https://github.com/SequentMicrosystems/wdt-rpi/assets/63238534/a25289d2-410d-4c27-a801-2143f7034081)
+![image](https://github.com/SequentMicrosystems/wdt-rpi/assets/63238534/26d78065-aa93-49a9-b47a-bbc71d7240cf)
 
 The Super-Watchdog for Raspberry Pi B+, 2, 3, 4, 5 and Zero provides the safety required by mission
 critical projects, implementing two major functions. It power-cycle the Raspberry Pi in case of software

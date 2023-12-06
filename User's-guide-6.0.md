@@ -31,7 +31,6 @@ Command line software and Python drivers can be downloaded from Github.com
 
 ## Features
 
-```
 - A must for all RPI mission critical installation
 - Cycle RPI power after software lock-up
 - Prevent SD Card damage during power outages
@@ -43,7 +42,6 @@ Command line software and Python drivers can be downloaded from Github.com
 - On board reset pushbutton
 - All mounting hardware included: brass stand-offs, screws and nuts
 - Command line, Node-RED, Python drivers
-```
 
 
 ## What's in Your Kit
@@ -173,39 +171,38 @@ After installing the software, you can address the watchdog with the command "wd
 respond with a list of available commands. Any command send to the watchdog will reload the
 watchdog timer.
 
-wdt -r[eload]: reload watchdog timer, prevent Raspberry power cycle.
+`wdt -r[eload]`: reload watchdog timer, prevent Raspberry power cycle.
 
-wdt - d[efault]: set the default watchdog timeout (seconds). The watchdog loads this value after
+`wdt -d[efault]`: set the default watchdog timeout (seconds). The watchdog loads this value after
 a power cycle. This value needs to be long enough for the boot process to complete.
 
-wdt - p[eriod]: set the current watchdog period (seconds). Raspberry must address the
+`wdt -p[eriod]`: set the current watchdog period (seconds). Raspberry must address the
 watchdog faster than this value to prevent a power cycle. The period will be overwritten after a
 Raspberry power cycle with the default value.
 
-wdt -c[clear]: clear the number of power cycles performed by the watchdog.
+`wdt -c[lear]`: clear the number of power cycles performed by the watchdog.
 
-wdt -off[interval]: set the time the watchdog will keep the Raspberry power off (seconds). The
+`wdt -off[interval]`: set the time the watchdog will keep the Raspberry power off (seconds). The
 default value is 10 seconds. After each power cycle, the off interval is reset to 10 seconds. Set this
 parameter to a large value to power down Raspberry Pi for a specific time interval.
 
-wdt -g[et] d[efault]: get watchdog default parameter.
+`wdt -g[et] d[efault]`: get watchdog default parameter.
 
-wdt -g[et] p[eriod]: get the watchdog period parameter.
+`wdt -g[et] p[eriod]`: get the watchdog period parameter.
 
-wdt -g[et] r[esets]: get the number of power cycles performed by the watchdog.
+`wdt -g[et] r[esets]: get the number of power cycles performed by the watchdog.
 
-wdt -g[et] v[in]: get the input voltage (mV).
+`wdt -g[et] v[in]`: get the input voltage (mV).
 
-wdt -g[et] off[interval]: get the current off interval (seconds).
+`wdt -g[et] off[interval]`: get the current off interval (seconds).
 
+`wdt -g[et] vr[asp]`: get the voltage applied to Raspberry Pi (mV).
 
-wdt -g[et] vr[asp]: get the voltage applied to Raspberry Pi (mV).
+`wdt -g[et] vb[at]`: get the battery voltage (mV).
 
-wdt -g[et] vb[at]: get the battery voltage (mV).
+`wdt -g[et] c[harge]`: read the battery charging status (0=off, 1=charged, 2=charging, 3=fault).
 
-wdt -g[et] c[harge]: read the battery charging status (0=off, 1=charged, 2=charging, 3=fault).
-
-wdt -g[et] t[emp]: get the watchdog processor temperature.
+`wdt -g[et] t[emp]`: get the watchdog processor temperature.
 
 
 ## Programing The Watchdog
@@ -235,63 +232,81 @@ minute.
 
 a. Use your favorite editor to create a script called wdt_reload with the following content:
 
-#!/bin/sh
-while :
-do
-wdt -r
-sleep 60
+```bash
+#!/bin/bash
+
+while true; do
+  wdt -r
+  sleep 60
 done
+```
 
 b. Make the script executable:
 
-~/wdt-rpi$ chmod +x wdt_reload
+```bash
+chmod +x wdt_reload
+```
 
 c. Launch the script memory resident:
 
-~/wdt-rpi$ wdt_reload&
+```bash
+wdt_reload &
+```
 
 d. Set the default watchdog timer period to your desired value. In this example we use 120 sec. The
 timer period needs to be longer than the "sleep" command in the wdt_reload file.
 
-~/wdt-rpi$ wdt -p 120
+```bash
+wdt -p 120
+```
 
-2. RESET THE WATCHDOG FROM A SCRIPT USING THE GPIO INTERFACE
+2. **Reset the watchdog from a script using the gpio interface**
 
 Same as above, with the following wdt_reload file content:
 
-#!/bin/sh
+```bash
+#!/bin/bash
+
 gpio -g mode 11 out
-
-
-while :
-do
-gpio -g toggle 11
-sleep 60
+while true; do
+  gpio -g toggle 11
+  sleep 60
 done
+```
 
 3. RESET THE WATCHDOG FROM CRON
+3. Reset the watchdog from crontab
 
 Create the wdt_reload with the following content:
 
-#!/bin/sh
-/home/pi/wdt-rpi/wdt -r
+```bash
+#!/bin/bash
+
+wdt -r
+```
 
 Make it executable, then edit the crontab file:
 
-~/wdt-rpi$ crontab -e
+```bash
+crontab -e
+```
 
 Add the following line at the end:
 
-* * * * * /home/pi/wdt-rpi/wdt_reload
+```
+* /5 * * * /home/pi/wdt-rpi/wdt_reload
+```
+Save the crontab file. To check that the cron is running, add at the end of the wdt_reload the date command:
 
-Save the crontab file. To check that the cron is running, add at the end of the wdt_reload the command
+```bash
+echo `date` >> ~/wdt-rpi/logfile
+```
 
-echo `date` >> /home/pi/wdt-rpi/logfile
-
-After 1 minute you should see the logfile with the timestamp when it was called by cron:
-
-~/wdt-rpi$ cat logfile
-Fri Jun 28 18:04:02 PDT 2525
+After 5 minutes you should see the logfile with the timestamp when it was called by cron:
+```bash
+cat ~/wdt-rpi/logfile
+```
+> Fri Jun 28 18:04:02 PDT 2525
 
 Remove the timestamp from the wdt_reload file. Set the watchdog period to anything shorter than 60
 seconds, and wait for the watchdog to cycle the power on Raspberry Pi. Ten seconds before reboot the
@@ -302,10 +317,19 @@ watchdog will accelerate flashing it's LED. During the 10 seconds reboot, the LE
 To schedule a Raspberry Pi power down for a specific time T(seconds), do the following:
 
 a. Set the watchdog off interval:
+
+```bash
 wdt -off T
+```
 
 b. Set the watchdog period long enough for Raspberry Pi to shut down (10 sec recommended).
+
+```bash
 wdt -p 10
+```
 
 c. Shutdown Raspberry Pi:
+
+```bash
 sudo shutdown now
+```

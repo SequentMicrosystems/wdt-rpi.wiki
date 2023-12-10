@@ -117,19 +117,19 @@ If the 5V power supply fails, the watchdog switches the power supply to battery.
 battery, the current supplied to Raspberry Pi is limited to 2A. Actual current drawn from battery will be
 about twice the current supplied to Raspberry Pi.
 
-*Watchdog current consumption*:
+**Watchdog current consumption**:
 - 10 mA @ +5V
 
-*Maximum power to Raspberry Pi*:
+**Maximum power to Raspberry Pi**:
 - 3A
 
-*Battery charging current*:
+**Battery charging current**:
 - 400mA
 
-*Raspberry Pi current supplied from battery*:
+**Raspberry Pi current supplied from battery**:
 - 2.0A (up to 10 seconds)
 
-*Raspberry Pi current until battery discharge*:
+**Raspberry Pi current until battery discharge**:
 - 1.5A
 
 

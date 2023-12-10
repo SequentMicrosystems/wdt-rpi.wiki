@@ -154,11 +154,11 @@ cd wdt-rpi
 sudo make install
 wdt
 ```
-The program will respond with a list of available commands.
+> The program will respond with a list of available commands.
 
-Type "wdt -h" for online help.
+- Type `wdt -h` for online help.
 
-After installing the software, you can update it to the latest version with the commands:
+- After installing the software, you can update it to the latest version with the commands:
 
 ```bash
 cd ~/wdt-rpi
@@ -166,7 +166,7 @@ git pull
 sudo make install
 ```
 
-After installing the software, you can address the watchdog with the command "wdt". The watchdog will
+After installing the software, you can address the watchdog with the command `wdt`. The watchdog will
 respond with a list of available commands. Any command send to the watchdog will reload the
 watchdog timer.
 

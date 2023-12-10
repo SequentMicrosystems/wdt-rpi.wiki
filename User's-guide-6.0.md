@@ -1,6 +1,6 @@
 ## General Description
 
-![image](https://github.com/SequentMicrosystems/wdt-rpi/assets/63238534/26d78065-aa93-49a9-b47a-bbc71d7240cf)
+![image](https://github.com/SequentMicrosystems/wdt-rpi/assets/63238534/2bc46528-e824-4fd0-9eb9-3f1193b23047)
 
 The Super-Watchdog for Raspberry Pi B+, 2, 3, 4, 5 and Zero provides the safety required by mission
 critical projects, implementing two major functions. It power-cycle the Raspberry Pi in case of software
@@ -130,8 +130,7 @@ Raspberry Pi current until battery discharge: 1.5A
 
 ## Mechanical Specifications
 
-![image](https://github.com/SequentMicrosystems/wdt-rpi/assets/63238534/f13ca41e-2176-4dcb-8e00-469f41f938ff)
-
+![image](https://github.com/SequentMicrosystems/wdt-rpi/assets/63238534/c14b3279-9fdf-47d7-8a3f-49c254d44a81)
 
 ## Software Setup
 
